@@ -31,6 +31,7 @@ li { margin: 7px 0; }
   letter-spacing: .12em;
   text-transform: uppercase;
 }
+:is(.history h3, #publications ~ h3) { font-size: 1rem; }
 :is(.history h3, .projects h3, #publications ~ h3)::after {
   content: "";
   flex: 1;
