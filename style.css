@@ -35,7 +35,7 @@ li { margin: 7px 0; }
 :is(.history h3, .projects h3, #publications ~ h3)::after {
   content: "";
   flex: 1;
-  border-top: 1px solid #bdcddd;
+  border-top: 1px solid #e0e7ef;
 }
 .history .row, .projects article {
   display: grid;
