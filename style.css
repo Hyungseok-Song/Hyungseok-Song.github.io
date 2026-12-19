@@ -25,12 +25,14 @@ li { margin: 7px 0; }
   line-height: 1.4;
   text-wrap: balance;
   color: #31577f;
-  font-size: .87rem;
   font-weight: 700;
+}
+:is(.history h3, #publications ~ h3) {
+  font-size: 1.125rem;
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-:is(.history h3, #publications ~ h3) { font-size: 1.125rem; }
+.projects h3 { font-size: 1.25rem; }
 :is(.history h2, .projects h2, #publications) + h3 { margin-top: 22px; }
 .history h3 + .entries .row:first-child, .projects h3 + article { padding-top: 10px; }
 .history .row, .projects article {
@@ -56,7 +58,6 @@ li { margin: 7px 0; }
   white-space: nowrap;
 }
 .history time { grid-area: 1 / 1; }
-.projects h3 span { display: inline-block; max-width: 100%; }
 .projects article { grid-template-columns: 1fr auto; column-gap: 20px; }
 .projects article > div { display: contents; }
 .projects time { grid-area: 1 / 2; justify-self: end; }
