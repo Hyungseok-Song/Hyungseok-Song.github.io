@@ -19,8 +19,8 @@ li { margin: 7px 0; }
 .row { justify-content:space-between; gap: 0 12px; margin-top:15px; }
 .row + p { margin-top:1px; }
 
-.history { --date-width: 10.5rem; }
-:is(.history h3, #publications ~ h3) {
+.history, .projects { --date-width: 10.5rem; }
+:is(.history h3, .projects h3, #publications ~ h3) {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -31,12 +31,12 @@ li { margin: 7px 0; }
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-:is(.history h3, #publications ~ h3)::after {
+:is(.history h3, .projects h3, #publications ~ h3)::after {
   content: "";
   flex: 1;
   border-top: 1px solid #bdcddd;
 }
-.history .row {
+.history .row, .projects article {
   display: grid;
   grid-template-columns: var(--date-width) 1fr;
   gap: 0;
@@ -53,16 +53,21 @@ li { margin: 7px 0; }
   text-wrap: pretty;
 }
 .history strong { font-weight: 600; font-size: 1.06em; }
-.history time {
+.history time, .projects time {
   grid-area: 1 / 1;
   font-size: .89em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.projects article + article { padding-top: 23px; }
+.projects h4 { margin: 0; font-size: 1.06em; font-weight: 600; text-wrap: pretty; }
+.projects p { margin: 5px 0 0; color: #465568; font-size: .94em; line-height: 1.55; }
+.projects .partner { margin-top: 3px; color: #526880; }
+.projects .partner strong { color: #245482; font-weight: 600; }
 @media(max-width:660px) {
-  .history .row { grid-template-columns: 1fr; row-gap: 3px; }
+  .history .row, .projects article { grid-template-columns: 1fr; row-gap: 3px; }
   .history .row + p { margin-left: 0; }
-  :is(.history h3, #publications ~ h3) { margin-top: 24px; }
+  :is(.history h3, .projects h3, #publications ~ h3) { margin-top: 24px; }
   body { padding-top:28px; font-size:15px; }
   header { gap:17px; }
   img { width:108px; height:auto; }

@@ -1,4 +1,5 @@
 """Render the public homepage and CV from the local Overleaf checkout."""
+import argparse
 import os
 import re
 import shutil
@@ -8,13 +9,18 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--html-only', action='store_true', help='Preserve the CV, PDF and update date')
+args = parser.parse_args()
 os.chdir(Path(__file__).resolve().parent)
 cv = Path(os.environ.get("CV_DIR", Path.home() / "Documents/latex/cv")).resolve()
 source = cv / "main.tex"
 original = source.read_text()
-stamp = date.today().isoformat()
-tex, count = re.subn(r'(?<=\\newcommand\{\\lastupdated\}\{)[\d-]+', stamp, original)
-assert count == 1, "Expected one lastupdated command"
+updated = re.search(r'(?<=\\newcommand\{\\lastupdated\}\{)[\d-]+', original)
+if not updated:
+    raise ValueError("Missing lastupdated command")
+stamp = updated[0] if args.html_only else date.today().isoformat()
+tex = original[:updated.start()] + stamp + original[updated.end():]
 email = re.search(r'[\w.+-]+@gmail\.com', tex)[0]
 # Omit the personal phone number from the public PDF.
 public, count = re.subn(r'^\\address\{.*@gmail.com.*$', lambda _: r'\address{' + email + '}', tex, flags=re.M)
@@ -59,10 +65,20 @@ def papers():
 work = history('Work Experience')
 role, org = re.search(r'<strong>(.*?)</strong>.*?<p>(.*?)</p>', work).groups()
 projects = []
+previous_org = None
 for line in sections['Project Experiences'].splitlines():
     if line.strip().startswith(r'\rproject{'):
         title, orgname, period, desc = line.strip()[10:-1].split('}{')
-        projects.append(row(title, period, orgname + '. ' + desc))
+        affiliation, _, partner = orgname.partition(', with ')
+        if affiliation != previous_org:
+            projects.append(f'<h3>{render(affiliation)}</h3>')
+            previous_org = affiliation
+        details = [f'<h4>{render(title)}</h4>']
+        if partner:
+            details.append(f'<p class="partner">In collaboration with <strong>{render(partner)}</strong></p>')
+        if desc:
+            details.append(f'<p>{render(desc)}</p>')
+        projects.append(f'<article><time>{render(period)}</time><div>{"".join(details)}</div></article>')
 awards = ''.join(row(a,b) for a,b in re.findall(r'\{ ([^}]+)\}\s*\\hfill \{\\em (.*?)\}', sections['Honors and Awards']))
 teaching = ''.join('<li>'+render(t)+'</li>' for t in re.findall(r'\\item +(.*)', sections['Teaching Experiences']))
 references = ''.join('<li>'+render(t)+'</li>' for t in re.findall(r'\\item +(.*)', sections['References']))
@@ -70,15 +86,16 @@ interests = ''.join('<li>'+render(t)+'</li>' for t in sections['Research Interes
 page = Path('template.html').read_text().format(
     stamp=stamp, email=email, role=role, org=org.removesuffix(', Korea'), work=work,
     interests=interests, publications=papers(), education=history('Education'),
-    projects=''.join(projects), awards=awards, teaching=teaching, references=references)
+    projects='\n'.join(projects), awards=awards, teaching=teaching, references=references)
 assert all((projects, awards, teaching, references, interests, work))
-with tempfile.TemporaryDirectory() as folder:
-    tmp = Path(folder)
-    shutil.copy(cv / 'resume.cls', tmp)
-    (tmp / 'main.tex').write_text(public)
-    for _ in range(2):
-        subprocess.run(['pdflatex', '-no-shell-escape', '-halt-on-error', '-interaction=batchmode', 'main.tex'], cwd=tmp, check=True)
-    shutil.copy(tmp / 'main.pdf', 'CV_Hyungseok.pdf')
+if not args.html_only:
+    with tempfile.TemporaryDirectory() as folder:
+        tmp = Path(folder)
+        shutil.copy(cv / 'resume.cls', tmp)
+        (tmp / 'main.tex').write_text(public)
+        for _ in range(2):
+            subprocess.run(['pdflatex', '-no-shell-escape', '-halt-on-error', '-interaction=batchmode', 'main.tex'], cwd=tmp, check=True)
+        shutil.copy(tmp / 'main.pdf', 'CV_Hyungseok.pdf')
 Path('index.html').write_text(page)
 if original != tex:
     source.write_text(tex)
