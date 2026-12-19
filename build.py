@@ -66,7 +66,7 @@ for line in sections['Project Experiences'].splitlines():
 awards = ''.join(row(a,b) for a,b in re.findall(r'\{ ([^}]+)\}\s*\\hfill \{\\em (.*?)\}', sections['Honors and Awards']))
 teaching = ''.join('<li>'+render(t)+'</li>' for t in re.findall(r'\\item +(.*)', sections['Teaching Experiences']))
 references = ''.join('<li>'+render(t)+'</li>' for t in re.findall(r'\\item +(.*)', sections['References']))
-interests = ''.join('<li>'+render(t).replace('</strong> ', '</strong> · ')+'</li>' for t in sections['Research Interests'].splitlines() if t.strip())
+interests = ''.join('<li>'+render(t)+'</li>' for t in sections['Research Interests'].splitlines() if t.strip())
 page = Path('template.html').read_text().format(
     stamp=stamp, email=email, role=role, org=org.removesuffix(', Korea'), work=work,
     interests=interests, publications=papers(), education=history('Education'),
