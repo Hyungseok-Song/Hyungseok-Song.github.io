@@ -11,9 +11,22 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--html-only', action='store_true', help='Preserve the CV, PDF and update date')
+parser.add_argument('--print-cv-dir', action='store_true', help='Print the resolved CV directory and exit')
 args = parser.parse_args()
 os.chdir(Path(__file__).resolve().parent)
-cv = Path(os.environ.get("CV_DIR", Path.home() / "Documents/latex/cv")).resolve()
+cv_dir = os.environ.get('CV_DIR')
+if not cv_dir and Path('.git').exists():
+    cv_dir = subprocess.run(
+        ['git', 'config', '--local', '--get', 'homepage.cvDir'],
+        capture_output=True, text=True
+    ).stdout.strip()
+cv = Path(cv_dir or '../cv').expanduser().resolve()
+if not all((cv / name).is_file() for name in ('main.tex', 'resume.cls')):
+    parser.error('Set CV_DIR to the CV checkout containing main.tex and resume.cls')
+if args.print_cv_dir:
+    print(cv)
+    raise SystemExit(0)
+
 source = cv / "main.tex"
 original = source.read_text()
 updated = re.search(r'(?<=\\newcommand\{\\lastupdated\}\{)[\d-]+', original)
