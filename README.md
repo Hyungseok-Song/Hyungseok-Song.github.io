@@ -12,6 +12,6 @@ open index.html CV_Hyungseok.pdf
 ./publish.sh "Update publications"
 ```
 
-빌드하면 로컬 날짜로 원본의 `\lastupdated`와 홈페이지, PDF를 갱신합니다. 공개 PDF에는 이메일만 남기고 추천인 연락처를 제외합니다. 원본과 생성된 파일의 차이를 확인한 뒤 게시하세요. `index.html`과 PDF는 매번 다시 생성됩니다.
+빌드하면 로컬 날짜로 원본의 `\lastupdated`와 홈페이지, PDF를 갱신합니다. 공개 PDF에서 개인 휴대전화 번호만 제외합니다. 추천인 정보는 CV 원본을 그대로 반영합니다. 원본과 생성된 파일의 차이를 확인한 뒤 게시하세요. `index.html`과 PDF는 매번 다시 생성됩니다.
 
 게시 명령은 다시 빌드한 뒤 CV 원본과 클래스 파일을 Overleaf에, 웹 파일과 공개 PDF 및 관리 스크립트를 GitHub에 순서대로 커밋하고 푸시합니다. 두 서버 중 하나에서 실패하면 각 저장소의 `git status`를 확인하고 원인을 해결한 뒤 다시 실행합니다. Google Sites는 변경하지 않습니다.

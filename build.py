@@ -16,11 +16,8 @@ stamp = date.today().isoformat()
 tex, count = re.subn(r'(?<=\\newcommand\{\\lastupdated\}\{)[\d-]+', stamp, original)
 assert count == 1, "Expected one lastupdated command"
 email = re.search(r'[\w.+-]+@gmail\.com', tex)[0]
-# Replace the entire contact line and references before the public build.
+# Omit the personal phone number from the public PDF.
 public, count = re.subn(r'^\\address\{.*@gmail.com.*$', lambda _: r'\address{' + email + '}', tex, flags=re.M)
-assert count == 1
-public, count = re.subn(r'(?<=\\begin\{rSection\}\{References\}).*?(?=\\end\{rSection\})',
-                        '\nAvailable upon request.\n', public, flags=re.S)
 assert count == 1 and '+82' not in public
 sections = dict(re.findall(r'\\begin\{rSection\}\{([^}]+)\}(.*?)\\end\{rSection\}', public, re.S))
 
@@ -68,12 +65,13 @@ for line in sections['Project Experiences'].splitlines():
         projects.append(row(title, period, orgname + '. ' + desc))
 awards = ''.join(row(a,b) for a,b in re.findall(r'\{ ([^}]+)\}\s*\\hfill \{\\em (.*?)\}', sections['Honors and Awards']))
 teaching = ''.join('<li>'+render(t)+'</li>' for t in re.findall(r'\\item +(.*)', sections['Teaching Experiences']))
+references = ''.join('<li>'+render(t)+'</li>' for t in re.findall(r'\\item +(.*)', sections['References']))
 interests = ''.join('<li>'+render(t).replace('</strong> ', '</strong> · ')+'</li>' for t in sections['Research Interests'].splitlines() if t.strip())
 page = Path('template.html').read_text().format(
     stamp=stamp, email=email, role=role, org=org.removesuffix(', Korea'), work=work,
     interests=interests, publications=papers(), education=history('Education'),
-    projects=''.join(projects), awards=awards, teaching=teaching)
-assert all((projects, awards, teaching, interests, work))
+    projects=''.join(projects), awards=awards, teaching=teaching, references=references)
+assert all((projects, awards, teaching, references, interests, work))
 with tempfile.TemporaryDirectory() as folder:
     tmp = Path(folder)
     shutil.copy(cv / 'resume.cls', tmp)
