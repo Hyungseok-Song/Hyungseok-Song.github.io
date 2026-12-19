@@ -25,7 +25,7 @@ small { display:block; margin-top:8px; }
 small,time,.paper span { color:#54687f; }
 ul { padding-left: 22px; }
 li { margin: 7px 0; }
-.paper { position:relative; padding-left: 50px; margin-bottom:16px; }
+.paper { position:relative; padding-left: 50px; margin-bottom:14px; }
 .paper span { position:absolute; left:0; font-variant-numeric:tabular-nums; }
 .row { justify-content:space-between; gap: 0 12px; margin-top:15px; }
 .row + p { margin-top:1px; }
