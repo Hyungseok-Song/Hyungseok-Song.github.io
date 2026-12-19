@@ -73,9 +73,8 @@ for line in sections['Project Experiences'].splitlines():
         if affiliation != previous_org:
             projects.append(f'<h3>{render(affiliation)}</h3>')
             previous_org = affiliation
-        details = [f'<h4>{render(title)}</h4>']
-        if partner:
-            details.append(f'<p class="partner">In collaboration with <strong>{render(partner)}</strong></p>')
+        credit = f' <span class="partner">(with {render(partner)})</span>' if partner else ''
+        details = [f'<h4>{render(title)}{credit}</h4>']
         if desc:
             details.append(f'<p>{render(desc)}</p>')
         projects.append(f'<article><time>{render(period)}</time><div>{"".join(details)}</div></article>')
