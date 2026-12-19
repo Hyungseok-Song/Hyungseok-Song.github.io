@@ -20,7 +20,7 @@ li { margin: 7px 0; }
 .row + p { margin-top:1px; }
 
 .history { --date-width: 10.5rem; }
-.history h3 {
+:is(.history h3, #publications ~ h3) {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -31,7 +31,7 @@ li { margin: 7px 0; }
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-.history h3::after {
+:is(.history h3, #publications ~ h3)::after {
   content: "";
   flex: 1;
   border-top: 1px solid #bdcddd;
@@ -52,10 +52,6 @@ li { margin: 7px 0; }
   color: #465568;
   text-wrap: pretty;
 }
-.history .row ~ .row {
-  margin-top: 15px;
-  border-top: 1px solid #e2e8ef;
-}
 .history strong { font-weight: 600; font-size: 1.06em; }
 .history time {
   grid-area: 1 / 1;
@@ -66,7 +62,7 @@ li { margin: 7px 0; }
 @media(max-width:660px) {
   .history .row { grid-template-columns: 1fr; row-gap: 3px; }
   .history .row + p { margin-left: 0; }
-  .history h3 { margin-top: 24px; }
+  :is(.history h3, #publications ~ h3) { margin-top: 24px; }
   body { padding-top:28px; font-size:15px; }
   header { gap:17px; }
   img { width:108px; height:auto; }
