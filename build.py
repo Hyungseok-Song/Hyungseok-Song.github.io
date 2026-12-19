@@ -64,6 +64,8 @@ def papers():
 
 work = history('Work Experience')
 role, org = re.search(r'<strong>(.*?)</strong>.*?<p>(.*?)</p>', work).groups()
+# Use the full lab or center name from Career for abbreviated project affiliations.
+workplaces = [name.removesuffix(', Korea') for name in re.findall(r'<p>(.*?)</p>', work)]
 projects = []
 previous_org = None
 for line in sections['Project Experiences'].splitlines():
@@ -71,7 +73,14 @@ for line in sections['Project Experiences'].splitlines():
         title, orgname, period, desc = line.strip()[10:-1].split('}{')
         affiliation, _, partner = orgname.partition(', with ')
         if affiliation != previous_org:
-            projects.append(f'<h3>{render(affiliation)}</h3>')
+            label = render(affiliation)
+            matches = [name for name in workplaces if name.endswith(', ' + label)]
+            if len(matches) == 1:
+                label = matches[0]
+            unit, _, company = label.rpartition(', ')
+            if unit:
+                label = f'<span>{unit},</span> <span>{company}</span>'
+            projects.append(f'<h3>{label}</h3>')
             previous_org = affiliation
         credit = f' <span class="partner">(with {render(partner)})</span>' if partner else ''
         details = [f'<h4>{render(title)}{credit}</h4>']
