@@ -62,7 +62,7 @@ li { margin: 7px 0; }
   color: #465568;
   text-wrap: pretty;
 }
-.history strong { font-weight: 600; font-size: var(--type-entry); }
+.row strong { font-weight: 600; font-size: var(--type-entry); }
 .row time, .projects time {
   grid-area: 1 / 2;
   justify-self: end;
