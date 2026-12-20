@@ -122,8 +122,9 @@ def education(degrees):
 
 # Keep project text in the CV and link the corresponding work on the web.
 PROJECT_LINKS = {
-    'Agentic AI for PCB Design': [('PCBWorld', 'C5')],
-    'Machine Learning for Combinatorial Optimization': [('CADO', 'J3')],
+    'Agentic AI for PCB Design': [('AAAI 2027', 'C5'), ('ICLR 2027', 'C6')],
+    'Neural Combinatorial Optimization': [
+        ('TMLR 2026', 'J3'), ('DiffCoALG @ NeurIPS 2025, Oral', 'W2')],
     'Learning-based Service Improvement in Online Systems': [('IJCAI 2019', 'C3')],
 }
 
@@ -156,8 +157,6 @@ def experience(jobs, degrees):
         description = render(desc)
         for text, target in PROJECT_LINKS.get(title, []):
             description = description.replace(text, f'<a href="#{target}">{text}</a>', 1)
-        if title == 'Agentic AI for PCB Design':
-            description += ' See also <a href="#C6">CADET</a>.'
         body = f'<h4>{render(title)}{credit}</h4>'
         if description:
             body += f'<p>{description}</p>'
