@@ -9,7 +9,7 @@
   --type-meta: .875rem;
 }
 body { max-width: 850px; margin: 0 auto; padding: 52px 6% 72px; font: var(--type-body)/1.6 system-ui,sans-serif; color: #262e38; }
-header,nav,.row { display:flex; align-items:center; flex-wrap:wrap; }
+header,nav { display:flex; align-items:center; flex-wrap:wrap; }
 header { gap: 32px; }
 img { border-radius: 4px; }
 h1,h2 { font-family: Georgia,serif; font-weight: 500; color:#123762; }
@@ -27,10 +27,9 @@ ul { padding-left: 22px; }
 li { margin: 7px 0; }
 .paper { position:relative; padding-left: 50px; margin-bottom:14px; }
 .paper span { position:absolute; left:0; font-variant-numeric:tabular-nums; }
-.row { justify-content:space-between; gap: 0 12px; margin-top:15px; }
+.row { margin-top:15px; }
 .row + p { margin-top:1px; }
 
-.history { --date-width: 10.5rem; }
 :is(.history h3, .projects h3, #publications ~ h3) {
   margin: clamp(32px, 4vw, 40px) 0 0;
   line-height: 1.4;
@@ -44,31 +43,33 @@ li { margin: 7px 0; }
 }
 :is(.history h2, .projects h2, #publications) + h3 { margin-top: 22px; }
 .history h3 + .entries .row:first-child, .projects h3 + article { padding-top: 10px; }
-.history .row, .projects article {
+/* Every dated list keeps its period in a right-aligned column. */
+.row, .projects article {
   display: grid;
-  gap: 0;
+  grid-template-columns: 1fr auto;
+  column-gap: 20px;
   align-items: baseline;
+}
+.history .row, .projects article {
   margin: 0;
   padding-top: 15px;
   line-height: 1.45;
 }
-.history .row { grid-template-columns: var(--date-width) 1fr; }
 .history .row + p {
-  margin: 4px 0 0 var(--date-width);
+  margin: 4px 0 0;
   font-size: var(--type-detail);
   line-height: 1.55;
   color: #465568;
   text-wrap: pretty;
 }
 .history strong { font-weight: 600; font-size: var(--type-entry); }
-.history time, .projects time {
+.row time, .projects time {
+  grid-area: 1 / 2;
+  justify-self: end;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.history time { grid-area: 1 / 1; }
-.projects article { grid-template-columns: 1fr auto; column-gap: 20px; }
 .projects article > div { display: contents; }
-.projects time { grid-area: 1 / 2; justify-self: end; }
 .projects article + article { padding-top: 23px; }
 .projects h4 { margin: 0; font-size: var(--type-entry); font-weight: 600; text-wrap: pretty; }
 .projects p { grid-column: 1 / -1; margin: 5px 0 0; color: #465568; font-size: var(--type-detail); line-height: 1.55; }
@@ -80,10 +81,9 @@ li { margin: 7px 0; }
   color: #31577f;
 }
 @media(max-width:660px) {
-  .history .row, .projects article { grid-template-columns: 1fr; row-gap: 3px; }
-  .projects time { grid-area: 2 / 1; }
+  .row, .projects article { grid-template-columns: 1fr; row-gap: 3px; }
+  .row time, .projects time { grid-area: 2 / 1; justify-self: start; }
   .projects p { margin-top: 0; }
-  .history .row + p { margin-left: 0; }
   :root {
     --type-name: 2.125rem;
     --type-section: 1.625rem;
