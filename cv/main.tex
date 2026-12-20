@@ -1,0 +1,258 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Medium Length Professional CV
+% LaTeX Template
+% Version 2.0 (8/5/13)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Rishi Shah
+%
+% Important note:
+% This template requires the resume.cls file to be in the same directory as the
+% .tex file. The resume.cls file provides the resume style used for structuring the
+% document.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass{resume} % Use the custom resume.cls style
+
+\usepackage[left=0.75in,top=0.6in,right=0.75in,bottom=0.6in]{geometry} % Document margins
+\usepackage{enumitem}
+\usepackage{needspace}
+\setlist{nolistsep}
+
+% Hyperlinks: publication titles and homepage are clickable in the PDF.
+% linkcolor/citecolor stay black (internal refs); urlcolor is a dark subtle blue.
+\usepackage{xcolor}
+\definecolor{cvlink}{RGB}{0, 51, 153}
+\usepackage[colorlinks=true, urlcolor=cvlink, linkcolor=black, citecolor=black]{hyperref}
+
+\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
+\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
+\name{Hyungseok Song} % Your name
+% NOTE: resume.cls prints three addresses in a shifted order
+% (3rd \address call prints on line 1, 1st call on line 2, 2nd call on line 3).
+% The calls below are ordered so the output reads: location / email / homepage.
+\address{7590sok@gmail.com}
+\address{\href{https://hyungseok-song.github.io/}{\textit{https://hyungseok-song.github.io/}}} % printed 3rd: homepage
+\address{Seoul, Republic of Korea} % printed 1st: location
+
+\newcommand{\lastupdated}{2026-12-21}
+\begin{document}
+{\centering\small\color{gray}Last updated: \lastupdated\par}
+
+%----------------------------------------------------------------------------------------
+%	RESEARCH INTERESTS SECTION
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Research Interests}
+
+    \textbf{AI for Electronic Design Automation} (DRAM design, PCB routing)
+
+    \textbf{Generative Models for Specialized Domains} (combinatorial optimization, retrosynthesis)
+
+    \textbf{Theoretical Foundations of Machine Learning} (bandit, GNN expressiveness)
+
+\end{rSection}
+
+\medskip
+
+%----------------------------------------------------------------------------------------
+%	WORK EXPERIENCE SECTION
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Work Experience}
+    {\bf Staff Engineer} \hfill {\em 2026.11 - Present\,}
+    \\ AX/PI Center, Samsung Electronics, Korea
+    \par
+    {\bf Research Scientist} \hfill {\em 2022.03 - 2026.11\,}
+    \\ Data Intelligence Lab, LG AI Research, Korea
+
+    \par
+
+\end{rSection}
+
+\medskip
+
+%----------------------------------------------------------------------------------------
+%	EDUCATION SECTION
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Education}
+
+{\bf Ph.D., School of Electrical Engineering} \hfill {\em 2016.03 - 2022.02\,}
+\\ Korea Advanced Institute of Science and Technology (KAIST), Korea  \\
+ % Thesis: \textit{``Sequential Item Selection via Reinforcement Learning"} \\
+ Adviser: Prof. Yung Yi
+
+\par
+
+ {\bf  M.S., Department of Mathematical Sciences } \hfill {\em 2014.03 - 2016.02}
+\\ Korea Advanced Institute of Science and Technology (KAIST), Korea  \\
+ % Thesis: \textit{``Importance sampling for multifactor portfolio credit risk in t-copula model"} \\
+ Adviser: Prof. Wanmo Kang
+
+\par
+
+ {\bf  B.S., Department of Mathematical Sciences  } \hfill {\em 2010.03 - 2014.02}
+\\ Korea Advanced Institute of Science and Technology (KAIST), Korea
+
+\par
+
+ {\bf  High School } \hfill {\em  2007.03 - 2010.02}
+ \\
+Korea Science Academy (KSA), Korea
+\end{rSection}
+\medskip
+
+%----------------------------------------------------------------------------------------
+%	PUBLICATIONS SECTION
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Publications}
+
+    \begin{rSubsection}{(Journal)}{}{}{}
+
+        \item[(J3)] \textbf{Hyungseok Song*}, Deunsol Yoon*, Kanghoon Lee, Han-Seul Jeong, Soonyoung Lee, and Woohyung Lim, ``\href{https://openreview.net/forum?id=fvxx5FOED6}{CADO: Cost-Aware Diffusion Solvers for Combinatorial Optimization through RL Fine-tuning}," Transactions on Machine Learning Research (TMLR), accepted, June 2026. (*: Equal Contribution. An earlier version was presented at SPIGM Workshop @ ICML 2024)
+
+        \item[(J2)] Hyeryung Jang, \textbf{Hyungseok Song}, and Yung Yi, ``\href{https://ieeexplore.ieee.org/document/9686365}{On Cost-efficient Learning of Data Dependency}," IEEE/ACM Transactions on Networking (TON), vol. 30, no. 3, pp. 1382--1394, June 2022. (Part of this work has been published in MOBIHOC 2018)
+
+        \item[(J1)] Daewoo Kim, Hyojung Lee, \textbf{Hyungseok Song}, Nakjung Choi, and Yung Yi, ``\href{https://ieeexplore.ieee.org/document/8766848}{Economics of Fog Computing: Interplay among Infrastructure and Service Providers, Users, and Edge Resource Owners}," IEEE Transactions on Mobile Computing (TMC), PP(99):1-1, July 2019. (Part of this work has been published in ICC 2018)
+    \end{rSubsection}
+\smallskip
+
+    \begin{rSubsection}{(Conference)}{}{}{}
+        \item[(C6)] \textbf{Hyungseok Song}, Won-Seok Choi, Seohui Bae, Han-Seul Jeong, Junseok Park, Youngjoon Park, and Soonyoung Lee, ``\href{https://arxiv.org/abs/2611.16913}{CADET: Construction of PCB Routing Instances with Executable Demonstrations}," International Conference on Learning Representations (ICLR), 2027, to appear. \href{https://github.com/LGAI-Research/CADET}{[Code \& Dataset]} (Acceptance rate: 24\%)
+        \item[(C5)] \textbf{Hyungseok Song*}, Junseok Park*, Won-Seok Choi*, Seohui Bae, Han-Seul Jeong, Youngjoon Park, and Soonyoung Lee, ``\href{https://arxiv.org/abs/2607.05915}{PCBWorld: A Benchmark Environment for Engine-Grounded PCB Routing Automation}," AAAI Conference on Artificial Intelligence (AAAI), 2027, to appear. \href{https://github.com/LGAI-Research/PCBWorld}{[Code \& Dataset]} (Acceptance rate: 13.2\%. *: Equal contribution. Earlier version at Agentic AI @ KDD 2026.)
+        \item[(C4)]  Se-eun Yoon, \textbf{Hyungseok Song}, Kijung Shin, and Yung Yi,  ``\href{https://arxiv.org/abs/2001.11181}{How Much and When Do We Need Higher-order Information in Hypergraphs? A Case Study on Hyperedge Prediction}," The Web Conference (WWW), 2020.
+        \item[(C3)] \textbf{Hyungseok Song}, Hyeryung Jang, Hai Hong Tran, Seeun Yoon, Kyunghwan Son, Donggyu Yun, Hyoju Chung, and Yung Yi, ``\href{https://arxiv.org/abs/1909.03638}{Solving Continual Combinatorial Selection via Deep Reinforcement Learning}," International Joint Conference on Artificial Intelligence (IJCAI), 2019. (Acceptance rate: 17.8\%)
+        \item[(C2)]  Hyeryung Jang, \textbf{Hyungseok Song}, and Yung Yi, ``\href{https://dl.acm.org/citation.cfm?id=3209600}{Learning Data Dependency with Communication Cost}," in Proceedings of ACM Mobile Ad Hoc Networking and Computing (MOBIHOC), 2018. (Acceptance rate: 16.8\%)
+        \item[(C1)]  Daewoo Kim, Hyojung Lee, \textbf{Hyungseok Song}, Nakjung Choi, and Yung Yi, ``\href{http://lanada.kaist.ac.kr/Publication/Conference/On_the_Economics_of_Fog_Computing.pdf}{On the Economics of Fog Computing: Inter-play among Infrastructure and Service Providers, Users, and Edge Resource Owners}," Proceedings of IEEE ICC, 2018.
+    \end{rSubsection}
+\smallskip
+
+    \begin{rSubsection}{(Workshop)}{}{}{}
+        \item[(W5)] Won-Seok Choi, \textbf{Hyungseok Song}, Han-Seul Jeong, Seohui Bae, Junseok Park, Youngjoon Park, and Soonyoung Lee, ``\href{https://neurips.cc/virtual/2026/161626}{Policy-Guided Monte-Carlo Tree Search for CAD-Grounded PCB Routing}," Workshop on AI for Chip Design (AI4ChipDesign @ NeurIPS), 2026. \textbf{(Oral)} \href{https://neurips-ai-for-chip-design-2026.github.io/slides/policy-guided-mcts-pcb.pdf}{[Slides]}
+        \item[(W4)] Han-Seul Jeong, Youngjoon Park, \textbf{Hyungseok Song}, Won-Seok Choi, Seohui Bae, Junseok Park, Euihyuk Kim, Yungjun Kim, and Soonyoung Lee, ``\href{https://neurips.cc/virtual/2026/161614}{RouteDiff: Constraint-Aware Latent Diffusion Transformer for PCB Routing}," Workshop on AI for Chip Design (AI4ChipDesign @ NeurIPS), 2026. \textbf{(Oral)} \href{https://neurips-ai-for-chip-design-2026.github.io/slides/routediff.pdf}{[Slides]}
+        \item[(W3)] \textbf{Hyungseok Song*}, Junseok Park*, Won-Seok Choi*, Seohui Bae, Han-Seul Jeong, Youngjoon Park, and Soonyoung Lee, ``\href{https://arxiv.org/abs/2607.05915}{PCBWorld: A Benchmark Environment for Engine-Grounded PCB Design Automation}," Workshop on Evaluation and Trustworthiness of Agentic AI (Agentic AI @ KDD), 2026. (*: Equal Contribution)
+        \item[(W2)] Han-Seul Jeong, Youngjoon Park, \textbf{Hyungseok Song}, and Woohyung Lim, ``\href{https://arxiv.org/abs/2512.18633}{ARC: Leveraging Compositional Representations for Cross-Problem Learning on VRPs}," Workshop on Differentiable Learning of Combinatorial Algorithms (DiffCoALG @ NeurIPS), 2025. \textbf{(Oral)}
+        \item[(W1)] Deunsol Yoon*, \textbf{Hyungseok Song*}, Kanghoon Lee, and Woohyung Lim, ``\href{https://icml.cc/virtual/2024/37038}{CADO: Cost-Aware Diffusion Solvers for Combinatorial Optimization through RL Fine-tuning}," 2nd Workshop on Structured Probabilistic Inference \& Generative Modeling (SPIGM @ ICML), 2024. (*: Equal Contribution)
+    \end{rSubsection}
+\smallskip
+
+    \begin{rSubsection}{(Thesis)}{}{}{}
+    \item [(T2)] \textbf{Hyungseok Song}, ``\href{https://koasas.kaist.ac.kr/handle/10203/309170}{Sequential Item Selection via Reinforcement Learning}," Ph.D. Thesis in Electrical Engineering, Korea Advanced Institute of Science and Technology (KAIST), 2022.
+    \item [(T1)] \textbf{Hyungseok Song}, ``\href{https://koasas.kaist.ac.kr/handle/10203/221535}{Importance Sampling for multifactor portfolio credit risk in t-copula model}," M.S. Thesis in Mathematics, Korea Advanced Institute of Science and Technology (KAIST), 2016.
+    \end{rSubsection}
+
+\end{rSection}
+
+\medskip
+
+%----------------------------------------------------------------------------------------
+%	PROJECT EXPERIENCES SECTION
+%----------------------------------------------------------------------------------------
+
+\Needspace{8\baselineskip}
+\begin{rSection}{Project Experiences}
+
+% \rproject{Title}{Org}{Period}{One-line description}
+\newcommand{\rproject}[4]{%
+    {\bf #1} \hfill {\em #3\,}\par
+    {\leftskip=1.5em \noindent {\em #2.} #4\par}%
+    \smallskip
+}
+
+\rproject{AI for Electronic Design Automation (EDA)}{AX/PI Center, Samsung Electronics}{2026.11 - Present}{}
+
+\rproject{Agentic AI for PCB Design}{LG AI Research, with LG Electronics}{2026.01 - 2026.11}{Reformulated PCB design as a routing problem where an AI agent directly leverages EDA tool functions.}
+
+\rproject{Generative AI for Molecular Synthesis in Cosmetics}{LG AI Research, with LG Household \textup{\&} Health Care}{2025.04 - 2025.12}{Developed an MCTS-based retrosynthesis model and a diffusion-based reaction condition predictor.}
+
+\rproject{PCB Routing Algorithms}{LG AI Research, with LG Electronics}{2022.09 - 2025.03}{Developed a Pathfinder-based router for real-world PCB constraints.}
+
+\rproject{Sequential Item Recommendation}{LG AI Research}{2022.03 - 2022.08}{Developed a transformer model predicting a user's next item selection from selection history.}
+
+\rproject{Predicting Economic Indicators from Electric Power Index}{KAIST, with KEPCO}{2018.09 - 2019.12}{Designed a sample-efficient deep learning method linking economic and electric power indexes.}
+
+\rproject{Learning-based Service Improvement in Online Systems}{KAIST, with Naver}{2017.07 - 2018.08}{Designed an RL-based service improvement framework with weight-shared Q-networks for large-scale request systems.}
+
+\end{rSection}
+
+\medskip
+
+%----------------------------------------------------------------------------------------
+%	HONORS AND AWARDS SECTION
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Honors and Awards}
+
+ { Outstanding Reviewer, ACM SIGKDD (KDD) Research Track (February Cycle)} \hfill {\em 2025}
+
+ { Samsung HumanTech Thesis Award: Encouragement Prize} \hfill {\em 2018}
+
+ { BK21 Plus Scholarship, Republic of Korea } \hfill {\em 2017 - 2022}
+
+ { Government Scholarship, Republic of Korea } \hfill {\em 2014 - 2022}
+
+\end{rSection}
+
+\medskip
+
+%----------------------------------------------------------------------------------------
+%	SKILLS SECTION
+%----------------------------------------------------------------------------------------
+
+\begin{rSection}{Skills}
+
+    \textbf{(Programming Languages)} Python, Matlab
+
+    \textbf{(ML / RL Frameworks)} PyTorch, Stable-Baselines3 (SB3)
+
+    \textbf{(Domain Tools \& Libraries)} KiCad (PCB design/EDA), NetworkX (graph algorithms), AiZynthFinder (retrosynthesis)
+
+    \textbf{(Performance Engineering)} Code optimization, runtime profiling, custom libraries for graph computation, memory reduction, vectorization/parallelization
+
+    \textbf{(Harness Engineering)} Built an AI agent--based system for automated software development.
+
+    \textbf{(Languages)} Korean (native), English
+\end{rSection}
+
+\medskip
+
+%----------------------------------------------------------------------------------------
+%	TEACHING EXPERIENCES SECTION
+%----------------------------------------------------------------------------------------
+
+\Needspace{10\baselineskip}
+\begin{rSection}{Teaching Experiences}
+    \begin{itemize}[leftmargin=*]
+        \setlength\itemsep{0.4em}
+    \item  Teaching Assistant, Special Topics in Electronic Engineering I $<$My Life and Career in EE$>$ (EE485), KAIST, Fall 2017, Spring 2018
+    \item Teaching Assistant, Calculus I (MAS101), KAIST, Spring 2016
+    \item Teaching Assistant, Probability and Statistics (CC511), KAIST, Spring 2016
+    \item Teaching Assistant, Probability and Statistics (MAS250), KAIST, Fall 2014, Spring 2015, Fall 2015
+    \item Teaching Assistant, Analysis for Engineers (MAS501), KAIST, Spring 2015
+    \end{itemize}
+\end{rSection}
+
+\medskip
+
+%----------------------------------------------------------------------------------------
+%	REFERENCES SECTION
+%----------------------------------------------------------------------------------------
+\begin{rSection}{References}
+    \begin{itemize}[leftmargin=*]
+        \setlength\itemsep{0.4em}
+    \item Prof. Yung Yi (deceased), School of Electrical Engineering, KAIST, South Korea. (yiyung@kaist.edu)
+    \item Prof. Wanmo Kang, Department of Mathematical Sciences, KAIST, South Korea. (wanmo.kang@kaist.edu)
+    \end{itemize}
+\end{rSection}
+
+\end{document}

@@ -1,0 +1,10 @@
+# Local TeX output. Only the generated root PDF is published.
+cv/*.aux
+cv/*.fdb_latexmk
+cv/*.fls
+cv/*.log
+cv/*.out
+cv/*.pdf
+cv/*.synctex.gz
+cv/*.toc
+__pycache__/

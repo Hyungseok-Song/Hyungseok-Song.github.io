@@ -1,40 +1,38 @@
-# [Hyungseok Song](https://hyungseok-song.github.io/)
+# Hyungseok Song
 
-[홈페이지](https://hyungseok-song.github.io/)와 [공개 CV](https://hyungseok-song.github.io/CV_Hyungseok.pdf)는 별도 Overleaf Git 저장소의 LaTeX 원본에서 생성합니다.
+[홈페이지](https://hyungseok-song.github.io/)와 [CV](https://hyungseok-song.github.io/CV_Hyungseok.pdf)를 이 저장소에서 함께 관리합니다. Overleaf 사본은 이전 시점의 백업이며 자동 동기화되지 않습니다.
 
-[관리 지침](GUIDELINES.md)에 글자 크기, 간격, 구분선, 콘텐츠 동기화와 게시 원칙을 기록합니다. [AGENTS.md](AGENTS.md)는 편집할 때 이 지침을 참조합니다.
+## 수정할 파일
 
-## 새 컴퓨터에서 설정하기
+| 파일 | 용도 |
+| --- | --- |
+| [cv/main.tex](cv/main.tex) | CV 본문, 경력, 학력, 프로젝트, 논문, 수상 기록 |
+| [cv/resume.cls](cv/resume.cls) | CV 서식 |
+| [template.html](template.html) | 홈페이지 소개, 연구 관심사, 대표 연구, 강의 요약과 링크 |
+| [build.py](build.py) | CV에서 공통 항목 추출, 웹 전용 설명과 관련 논문 연결, HTML 및 PDF 생성 |
+| [style.css](style.css) | 화면 스타일 |
 
-홈페이지 열람과 CSS 수정에는 공개 저장소만 있으면 됩니다. HTML을 다시 생성하려면 Python 3.9 이상과 `main.tex`, `resume.cls`가 있는 CV 원본이 필요합니다. PDF 빌드에는 pdfLaTeX가 필요합니다.
+원본과 주석, 커밋 이력까지 공개됩니다. 전화번호, 비공개 메모, 인증 정보를 넣지 마세요. 생성된 `index.html`과 `CV_Hyungseok.pdf`는 빌드 결과로 관리합니다.
 
-두 저장소를 같은 상위 폴더에 두고 CV 저장소 이름을 `cv`로 지정하면 별도 설정 없이 동작합니다. 다른 위치를 사용한다면 홈페이지 저장소에서 아래 명령의 경로를 실제 CV 폴더로 바꿔 실행합니다.
+## 로컬 빌드
+
+Python 3.9 이상과 pdfLaTeX를 사용합니다. TeX Live에서는 LaTeX 기본 패키지와 권장 패키지, 추가 패키지 모음이 필요합니다. 저장소 루트에서 실행하세요.
 
 ```sh
-git config --local homepage.cvDir "/path/to/cv"
-python3 build.py --print-cv-dir
+python3 build.py --html-only
+python3 build.py
 ```
 
-스크립트는 환경 변수 `CV_DIR`, 이 저장소의 Git 로컬 설정 `homepage.cvDir`, 기본값 `../cv` 순서로 위치를 찾습니다. 상대 경로는 홈페이지 저장소 기준입니다. 로컬 설정은 커밋에 포함되지 않습니다.
-
-## 편집과 검증
-
-Overleaf에서 수정했다면 로컬 변경 사항을 확인한 뒤 CV 저장소에서 `git pull --ff-only`로 최신 원본을 받습니다. 경력과 논문 등 공통 내용은 기존 LaTeX 형식에 맞춰 `main.tex`에서 수정합니다. 첫 번째 경력이 현재 소속으로 표시됩니다. 웹 전용 소개와 링크는 `template.html`에서 수정합니다.
-
-| 변경 범위 | 홈페이지 저장소에서 실행할 명령 |
-| --- | --- |
-| 디자인만 변경 | `style.css` 수정 후 브라우저에서 확인 |
-| 웹 템플릿이나 HTML 생성 방식 변경 | `python3 build.py --html-only` |
-| 공통 내용 및 PDF 변경 | `python3 build.py` |
-
-전체 빌드는 로컬 날짜로 원본의 `\lastupdated`와 홈페이지, PDF를 갱신합니다. 공개 PDF에서는 개인 휴대전화 번호를 제외하고 추천인 정보는 원본대로 유지합니다. 생성된 `index.html`과 `CV_Hyungseok.pdf`는 직접 편집하지 않습니다.
+첫 명령은 기존 날짜로 HTML만 생성합니다. 두 번째는 한국 날짜로 수정일을 갱신하고 PDF와 HTML을 모두 생성합니다. 원본 위치는 항상 이 저장소의 `cv/`입니다. 이전의 `CV_DIR`과 `homepage.cvDir` 설정은 사용하지 않습니다.
 
 ## 게시
 
-홈페이지에만 해당하는 변경을 포함해 모든 게시는 아래 명령으로 하여 수정일을 게시일로 갱신합니다. 실행 전 두 저장소의 변경 내역과 결과물을 확인합니다.
+`main`에서 변경 내역과 빌드 결과를 확인한 뒤 실행하세요.
 
 ```sh
-./publish.sh "Update publications"
+./publish.sh "Update CV and homepage"
 ```
 
-이 명령은 다시 빌드한 후 지정된 파일을 커밋하고 Overleaf와 GitHub의 `main` 브랜치에 차례로 푸시합니다. 한쪽에서 실패하면 각 저장소의 `git status`를 확인하고 원인을 해결한 뒤 다시 실행합니다.
+이 명령은 전체 빌드 후 지정된 파일을 한 커밋으로 묶어 `origin/main`에 푸시합니다. 관련 없는 변경은 분리해 두세요. GitHub Pages는 푸시된 결과물을 배포합니다. GitHub 웹에서 원본만 수정하면 빌드가 실행되지 않으므로 게시 명령으로 결과물도 갱신하세요.
+
+자세한 기준은 [관리 지침](GUIDELINES.md)을 참고하세요.

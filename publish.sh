@@ -1,23 +1,17 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-CV_DIR=$(python3 build.py --print-cv-dir)
-export CV_DIR
-for repo in "$CV_DIR" .; do
-  git -C "$repo" diff --cached --quiet || { echo "Review staged files in $repo first"; exit 1; }
-  test "$(git -C "$repo" branch --show-current)" = main
-  git -C "$repo" fetch origin main
-  git -C "$repo" merge-base --is-ancestor FETCH_HEAD HEAD || {
-    echo "Sync remote changes in $repo first"; exit 1;
-  }
-done
+git diff --cached --quiet || { echo "Review staged files first" >&2; exit 1; }
+test "$(git branch --show-current)" = main || { echo "Switch to main first" >&2; exit 1; }
+git fetch origin main
+git merge-base --is-ancestor FETCH_HEAD HEAD || {
+    echo "Sync remote changes before publishing" >&2
+    exit 1
+}
+export TZ=Asia/Seoul
 python3 build.py
 message="${1:-Update CV and homepage $(date +%F)}"
-git -C "$CV_DIR" add main.tex resume.cls
-git add index.html CV_Hyungseok.pdf template.html style.css portrait.jpg build.py publish.sh README.md AGENTS.md GUIDELINES.md .nojekyll
-for repo in "$CV_DIR" .; do
-  git -C "$repo" diff --cached --check
-  git -C "$repo" diff --cached --quiet || git -C "$repo" commit -m "$message"
-done
-git -C "$CV_DIR" push origin main
+git add -- cv/main.tex cv/resume.cls index.html CV_Hyungseok.pdf template.html style.css portrait.jpg build.py publish.sh README.md AGENTS.md GUIDELINES.md .nojekyll .gitignore
+git diff --cached --check
+git diff --cached --quiet || git commit -m "$message"
 git push origin main

@@ -1,11 +1,11 @@
-"""Render the public homepage and CV from the local Overleaf checkout."""
+"""Render the public homepage and CV from the versioned LaTeX sources in cv/."""
 import argparse
 import os
 import re
 import shutil
 import subprocess
 import tempfile
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
@@ -14,15 +14,9 @@ parser.add_argument('--html-only', action='store_true', help='Preserve the CV, P
 parser.add_argument('--print-cv-dir', action='store_true', help='Print the resolved CV directory and exit')
 args = parser.parse_args()
 os.chdir(Path(__file__).resolve().parent)
-cv_dir = os.environ.get('CV_DIR')
-if not cv_dir and Path('.git').exists():
-    cv_dir = subprocess.run(
-        ['git', 'config', '--local', '--get', 'homepage.cvDir'],
-        capture_output=True, text=True
-    ).stdout.strip()
-cv = Path(cv_dir or '../cv').expanduser().resolve()
+cv = Path('cv').resolve()
 if not all((cv / name).is_file() for name in ('main.tex', 'resume.cls')):
-    parser.error('Set CV_DIR to the CV checkout containing main.tex and resume.cls')
+    parser.error('Missing cv/main.tex or cv/resume.cls')
 if args.print_cv_dir:
     print(cv)
     raise SystemExit(0)
@@ -32,12 +26,15 @@ original = source.read_text()
 updated = re.search(r'(?<=\\newcommand\{\\lastupdated\}\{)[\d-]+', original)
 if not updated:
     raise ValueError("Missing lastupdated command")
-stamp = updated[0] if args.html_only else date.today().isoformat()
+seoul = timezone(timedelta(hours=9))
+stamp = updated[0] if args.html_only else datetime.now(seoul).date().isoformat()
 tex = original[:updated.start()] + stamp + original[updated.end():]
 email = re.search(r'[\w.+-]+@gmail\.com', tex)[0]
-# Omit the personal phone number from the public PDF.
-public, count = re.subn(r'^\\address\{.*@gmail.com.*$', lambda _: r'\address{' + email + '}', tex, flags=re.M)
-assert count == 1 and '+82' not in public
+# Both files and their comments are public, so check before staging either.
+for path, data in ((source, tex), (cv / 'resume.cls', (cv / 'resume.cls').read_text())):
+    if re.search(r'\+82|(?<!\d)010[ .-]?\d{3,4}[ .-]?\d{4}(?!\d)', data):
+        raise ValueError(f'Remove the phone number from {path.name} before publishing')
+public = tex
 sections = dict(re.findall(r'\\begin\{rSection\}\{([^}]+)\}(.*?)\\end\{rSection\}', public, re.S))
 
 def render(value):
@@ -201,8 +198,11 @@ if not args.html_only:
         tmp = Path(folder)
         shutil.copy(cv / 'resume.cls', tmp)
         (tmp / 'main.tex').write_text(public)
+        # Stabilize PDF creation timestamps across builds on the same day.
+        epoch = int(datetime.fromisoformat(stamp).replace(tzinfo=seoul).timestamp())
+        env = dict(os.environ, SOURCE_DATE_EPOCH=str(epoch), FORCE_SOURCE_DATE='1', TZ='Asia/Seoul')
         for _ in range(2):
-            subprocess.run(['pdflatex', '-no-shell-escape', '-halt-on-error', '-interaction=batchmode', 'main.tex'], cwd=tmp, check=True)
+            subprocess.run(['pdflatex', '-no-shell-escape', '-halt-on-error', '-interaction=batchmode', 'main.tex'], cwd=tmp, env=env, check=True)
         shutil.copy(tmp / 'main.pdf', 'CV_Hyungseok.pdf')
 Path('index.html').write_text(page)
 if original != tex:
