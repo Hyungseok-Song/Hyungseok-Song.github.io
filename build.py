@@ -38,7 +38,7 @@ public = tex
 sections = dict(re.findall(r'\\begin\{rSection\}\{([^}]+)\}(.*?)\\end\{rSection\}', public, re.S))
 
 def render(value):
-    value = escape(value.strip(), quote=False).replace(r'\&amp;', '&amp;').replace(r'\%', '%')
+    value = escape(value.strip(), quote=False).replace(r'$\times$', '×').replace('---', '—').replace(r'\&amp;', '&amp;').replace(r'\%', '%')
     value = value.replace('``', '“').replace('"', '”').replace('--', '–').replace(r'\,', '')
     value = value.replace('$&lt;$', '&lt;').replace('$&gt;$', '&gt;')
     value = re.sub(r'\\href\{(https?://[^{}]+)\}\{([^{}]+)\}', r'<a href="\1">\2</a>', value)
@@ -120,21 +120,18 @@ def education(degrees):
     return '<div class="entries">' + ''.join(rows) + '</div>'
 
 
-# Web-only project summaries. Keep the CV text for new or revised descriptions.
-SUMMARIES = {
-    'AI for Electronic Design Automation (EDA)': (
-        '', 'I study how machine learning can support design decisions under engineering constraints.'),
-    'Agentic AI for PCB Design': (
-        'Reformulated PCB design as a routing problem where an AI agent directly leverages EDA tool functions.',
-        'Formulated PCB routing as a sequence of decisions in which an AI agent calls functions in an EDA tool. '
-        'Related work includes <a href="#C6">CADET</a> and <a href="#C5">PCBWorld</a>.'),
-    'Generative AI for Molecular Synthesis in Cosmetics': (
-        'Developed an MCTS-based retrosynthesis model and a diffusion-based reaction condition predictor.',
-        'Developed a retrosynthesis model based on Monte Carlo tree search and a diffusion model to predict reaction conditions.'),
-    'Sequential Item Recommendation': (
-        "Developed a transformer model predicting a user's next item selection from selection history.",
-        'Built a transformer to predict a user’s next selection from past choices.'),
+# Keep project text in the CV and link the corresponding work on the web.
+PROJECT_LINKS = {
+    'Agentic AI for PCB Design': [('PCBWorld', 'C5')],
+    'Machine Learning for Combinatorial Optimization': [('CADO', 'J3')],
+    'Learning-based Service Improvement in Online Systems': [('IJCAI 2019', 'C3')],
 }
+
+
+def patent_list():
+    lines = [render(line.strip().removesuffix(r'\par'))
+             for line in sections['Published Patent Applications'].splitlines() if line.strip()]
+    return lines[0], '\n'.join(f'<li>{line}</li>' for line in lines[1:])
 
 
 def experience(jobs, degrees):
@@ -156,8 +153,11 @@ def experience(jobs, degrees):
         institution = render(affiliation.rpartition(', ')[2])
         groups.setdefault(institution, [])
         credit = f' <span class="partner">(with {render(partner)})</span>' if partner else ''
-        original, summary = SUMMARIES.get(title, (None, None))
-        description = summary if desc == original else render(desc)
+        description = render(desc)
+        for text, target in PROJECT_LINKS.get(title, []):
+            description = description.replace(text, f'<a href="#{target}">{text}</a>', 1)
+        if title == 'Agentic AI for PCB Design':
+            description += ' See also <a href="#C6">CADET</a>.'
         body = f'<h4>{render(title)}{credit}</h4>'
         if description:
             body += f'<p>{description}</p>'
@@ -182,11 +182,13 @@ company = org.rsplit(', ', 2)[-2]
 awards = ''.join(row(render(a), render(b)) for a, b in re.findall(
     r'\{ ([^}]+)\}\s*\\hfill \{\\em (.*?)\}', sections['Honors and Awards']))
 day = date.fromisoformat(stamp)
+patent_role, patents = patent_list()
 page = Path('template.html').read_text().format(
     stamp=stamp, display_date=f'{day:%B} {day.day}, {day.year}', email=email,
     role=role, company=company, org=org.removesuffix(', Korea'),
     experience=experience(jobs, degrees), publications=papers(),
-    education=education(degrees), awards=awards)
+    education=education(degrees), awards=awards,
+    patent_role=patent_role, patents=patents)
 
 ids = re.findall(r'\bid="([^"]+)"', page)
 missing = set(re.findall(r'href="#([^"]+)"', page)) - set(ids)

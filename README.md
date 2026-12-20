@@ -6,10 +6,10 @@
 
 | 파일 | 용도 |
 | --- | --- |
-| [cv/main.tex](cv/main.tex) | CV 본문, 경력, 학력, 프로젝트, 논문, 수상 기록 |
+| [cv/main.tex](cv/main.tex) | CV 본문, 경력, 학력, 프로젝트, 논문, 공개 특허 출원, 수상 기록 |
 | [cv/resume.cls](cv/resume.cls) | CV 서식 |
 | [template.html](template.html) | 홈페이지 소개, 연구 관심사, 대표 연구, 강의 요약과 링크 |
-| [build.py](build.py) | CV에서 공통 항목 추출, 웹 전용 설명과 관련 논문 연결, HTML 및 PDF 생성 |
+| [build.py](build.py) | CV에서 공통 항목 추출, 프로젝트와 관련 논문 연결, HTML 및 PDF 생성 |
 | [style.css](style.css) | 화면 스타일 |
 
 원본과 주석, 커밋 이력까지 공개됩니다. 전화번호, 비공개 메모, 인증 정보를 넣지 마세요. 생성된 `index.html`과 `CV_Hyungseok.pdf`는 빌드 결과로 관리합니다.
