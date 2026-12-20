@@ -72,7 +72,7 @@ li { margin: 7px 0; }
 .projects article > div { display: contents; }
 .projects article + article { padding-top: 23px; }
 .projects h4 { margin: 0; font-size: var(--type-entry); font-weight: 600; text-wrap: pretty; }
-.projects p { grid-column: 1 / -1; margin: 5px 0 0; color: #465568; font-size: var(--type-detail); line-height: 1.55; }
+.projects p { grid-column: 1; margin: 5px 0 0; color: #465568; font-size: var(--type-detail); line-height: 1.55; }
 .projects .partner {
   display: inline-block;
   max-width: 100%;
