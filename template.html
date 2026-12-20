@@ -1,51 +1,67 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hyungseok Song | {role}, Samsung Electronics</title>
+<title>Hyungseok Song | {role}, {company}</title>
 <meta name="description" content="Hyungseok Song’s research in AI for electronic design automation, generative models and machine learning theory. Publications, projects and CV.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://hyungseok-song.github.io/">
-<meta property="og:title" content="Hyungseok Song | {role}, Samsung Electronics">
+<meta property="og:title" content="Hyungseok Song | {role}, {company}">
 <meta property="og:description" content="Research in AI for electronic design automation, generative models and machine learning theory. Publications, projects and CV.">
 <meta property="og:image" content="https://hyungseok-song.github.io/portrait.jpg">
 <meta property="og:image:width" content="517">
 <meta property="og:image:height" content="668">
 <meta property="og:image:alt" content="Portrait of Hyungseok Song">
 <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
 <header>
 <img src="portrait.jpg" width="144" height="186" alt="Hyungseok Song">
 <div>
 <h1>Hyungseok Song</h1>
 <p class="role">{role}<br>{org}</p>
-<nav><a href="mailto:{email}">{email}</a><a href="CV_Hyungseok.pdf">CV (PDF)</a><a href="https://github.com/Hyungseok-Song">GitHub</a></nav>
-<small>Last updated: <time datetime="{stamp}">{stamp}</time></small>
-</div>
-</header>
+
+<p class="focus">AI for Electronic Design Automation · Machine Learning · Combinatorial Optimization</p>
+<nav aria-label="Contact and profiles">
+<a href="mailto:{email}">{email}</a>
+<a href="https://scholar.google.com/citations?user=j1G4Zw8AAAAJ">Google Scholar</a>
+<a href="https://github.com/Hyungseok-Song">GitHub</a>
+<a href="CV_Hyungseok.pdf">CV (PDF)</a>
+</nav></div></header>
+<nav class="menu" aria-label="Page sections">
+<a href="#about">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#awards">Awards</a><a href="#teaching">Teaching</a>
+</nav>
 <main>
-<h2>About Me</h2>
-<p>I am a {role} at the {org}. Before joining Samsung, I worked as a Research Scientist at LG AI Research, where I developed algorithms for printed circuit board (PCB) routing and molecular synthesis.</p>
-<p>I earned my Ph.D. in Electrical Engineering at KAIST in 2022 under the supervision of <a href="https://yung-web.github.io/home/">Prof. Yung Yi</a>. I also received my B.S. (2014) and M.S. (2016) in Mathematics at KAIST. <a href="https://sites.google.com/site/wanmokang/">Prof. Wanmo Kang</a> advised my master’s research.</p>
+<h2 id="about">About Me</h2>
+<p>I work on AI for electronic design automation at Samsung Electronics. I study how machine learning can help solve combinatorial optimization problems when designs must satisfy engineering constraints. In printed circuit board (PCB) routing, for example, an algorithm must find paths that connect components while respecting the board’s design rules.</p>
+<p>At LG AI Research, I developed PCB routing algorithms and worked on generative models for combinatorial optimization and molecular retrosynthesis. I received my Ph.D. in Electrical Engineering from KAIST in 2022 under the supervision of <a href="https://yung-web.github.io/home/">Prof. Yung Yi</a>. I also earned my B.S. and M.S. in Mathematics at KAIST.</p>
 <h3>Research Interests</h3>
-<ul>{interests}</ul>
+<ul>
+<li><strong>AI for Electronic Design Automation</strong> — DRAM design, PCB routing, and AI agents that use design tools</li>
+<li><strong>Machine Learning for Combinatorial Optimization</strong> — reinforcement learning, diffusion models, and neural solvers</li>
+<li><strong>Generative Models for Scientific Applications</strong> — molecular retrosynthesis and reaction condition prediction</li>
+<li><strong>Foundations of Machine Learning</strong> — multi-armed bandits, graph neural network expressiveness, and sequential decision-making</li>
+</ul>
+<h2 id="research">Selected Research</h2>
+<article class="highlight"><h3>CADET</h3><p class="meta">ICLR 2027 · First author · To appear</p><p>CADET pairs PCB routing problems with demonstrations that can be executed in a design tool. This lets researchers study the sequence of routing actions that produced a solution.</p><div class="resources"><a href="https://arxiv.org/abs/2611.16913">Paper</a><a href="https://github.com/LGAI-Research/CADET">Code &amp; Dataset</a><a href="#C6">Full citation</a></div></article>
+<article class="highlight"><h3>PCBWorld</h3><p class="meta">AAAI 2027 · Co-first author · To appear</p><p>PCBWorld provides a common environment for evaluating PCB routing algorithms. A PCB design engine executes routing actions so researchers can test how their methods interact with the tool.</p><div class="resources"><a href="https://arxiv.org/abs/2607.05915">Paper</a><a href="https://github.com/LGAI-Research/PCBWorld">Code &amp; Dataset</a><a href="#C5">Full citation</a></div></article>
+<article class="highlight"><h3>CADO</h3><p class="meta">TMLR 2026 · Co-first author · Accepted</p><p>CADO uses reinforcement learning to fine-tune diffusion models for combinatorial optimization. The training signal comes from the cost of the solutions the model generates.</p><div class="resources"><a href="https://openreview.net/forum?id=fvxx5FOED6">Paper</a><a href="#J3">Full citation</a></div></article>
+<section class="projects"><h2 id="experience">Professional Experience</h2>
+{experience}
+</section>
 <h2 id="publications">Publications</h2>
 {publications}
 <section class="history">
-<h2>History</h2>
-<h3>Career</h3>
-<div class="entries">{work}</div>
-<h3>Education</h3>
-<div class="entries">{education}</div>
+<h2 id="education">Education</h2>
+{education}
 </section>
-<h2>Honors and Awards</h2>
+<h2 id="awards">Honors and Awards</h2>
 {awards}
-<section class="projects">
-<h2>Project Experiences</h2>
-{projects}
-</section>
-<h2>Teaching Experiences</h2>
-<ul>{teaching}</ul>
-<h2>References</h2>
-<ul>{references}</ul>
+<h2 id="teaching">Teaching</h2>
+<div class="row"><strong>Teaching Assistant, KAIST</strong><time>2014 – 2018</time></div>
+<p>Probability and Statistics, Calculus I, Analysis for Engineers, and Special Topics in Electronic Engineering I.</p>
 </main>
+<footer><small>Last updated <time datetime="{stamp}">{display_date}</time></small><a href="#top">Back to top ↑</a></footer>
+</body>
 </html>

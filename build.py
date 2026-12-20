@@ -58,50 +58,144 @@ def history(name):
         if not entry.strip():
             continue
         title, period, detail = re.fullmatch(r'\{\\bf (.*?)\}\s*\\hfill \{\\em (.*?)\}\s*\\\\(.*)', entry.strip(), re.S).groups()
-        detail = detail.replace(r'\\', ' · ')
-        rows.append(row(title, period, " ".join(detail.split())))
-    return ''.join(rows)
+        detail = ' · '.join(" ".join(line.split()) for line in detail.split(r'\\'))
+        rows.append((render(title), render(period), render(detail)))
+    return rows
 
 def row(title, period, detail=''):
-    return f'<div class="row"><strong>{render(title)}</strong><time>{render(period)}</time></div>' + (f'<p>{render(detail)}</p>' if detail else '')
+    return f'<div class="row"><strong>{title}</strong><time>{period}</time></div>' + (f'<p>{detail}</p>' if detail else '')
+
+PAPER_GROUPS = {'Conference': 'Conference Papers', 'Journal': 'Journal Articles',
+                'Workshop': 'Workshop Papers', 'Thesis': 'Theses'}
+RELATED = {'C5': ('Earlier version at Agentic AI @ KDD 2026', 'W3'),
+           'J3': ('SPIGM Workshop @ ICML 2024', 'W1'),
+           'J2': ('MOBIHOC 2018', 'C2'), 'J1': ('ICC 2018', 'C1')}
+LATER = {'W3': ('Conference version at AAAI 2027', 'C5'),
+         'W1': ('Journal version in TMLR', 'J3')}
+
+
+def citation(label, content):
+    authors, sep, rest = content.partition('“')
+    authors = authors.rstrip().removesuffix(',')
+    title, end, details = rest.partition(',” ')
+    prefix = f'<p class="paper" id="{label}"><span>[{label}]</span>'
+    if not sep or not end:
+        return prefix + content + '</p>'
+    details = details.removeprefix('in ')
+    if label in RELATED:
+        text, target = RELATED[label]
+        details = details.replace(text, f'<a href="#{target}">{text}</a>')
+    if label in LATER:
+        text, target = LATER[label]
+        details += f' <a href="#{target}">{text}</a>.'
+    return (prefix + f'<b class="title">{title}</b>{authors}<br>'
+            f'<span class="details">{details}</span></p>')
+
 
 def papers():
-    out = []
-    for group, body in re.findall(r'\\begin\{rSubsection\}\{\((.*?)\)\}\{\}\{\}\{\}(.*?)\\end\{rSubsection\}', sections['Publications'], re.S):
-        out.append(f'<h3>{group}</h3>')
+    groups = {}
+    pattern = r'\\begin\{rSubsection\}\{\((.*?)\)\}\{\}\{\}\{\}(.*?)\\end\{rSubsection\}'
+    for group, body in re.findall(pattern, sections['Publications'], re.S):
+        entries = groups.setdefault(group, [])
         for entry in body.split(r'\item')[1:]:
             label, content = re.fullmatch(r'\[\((\w+)\)\]\s*(.*)', entry.strip(), re.S).groups()
-            out.append(f'<p class="paper" id="{label}"><span>[{label}]</span>{render(content)}</p>')
-    assert len(out) > 4
+            entries.append(citation(label, render(content)))
+    if not groups:
+        raise ValueError('No publication groups found')
+    out = []
+    for group, heading in (PAPER_GROUPS | {k: k for k in groups if k not in PAPER_GROUPS}).items():
+        if group in groups:
+            out.extend([f'<h3>{heading}</h3>', *groups[group]])
     return '\n'.join(out)
 
-work = history('Work Experience')
-role, org = re.search(r'<strong>(.*?)</strong>.*?<p>(.*?)</p>', work).groups()
-projects = []
-previous_org = None
-for line in sections['Project Experiences'].splitlines():
-    if line.strip().startswith(r'\rproject{'):
+
+def education(degrees):
+    links = {'Ph.D.': ('Prof. Yung Yi', 'https://yung-web.github.io/home/', 'T2'),
+             'M.S.': ('Prof. Wanmo Kang', 'https://sites.google.com/site/wanmokang/', 'T1')}
+    rows = []
+    for title, period, detail in degrees:
+        degree = title.split(',')[0]
+        if degree in links and '(KAIST)' in detail:
+            name, url, thesis = links[degree]
+            detail = detail.replace(name, f'<a href="{url}">{name}</a>')
+            detail += f' · <a href="#{thesis}">{degree} thesis</a>'
+        rows.append(row(title, period, detail))
+    return '<div class="entries">' + ''.join(rows) + '</div>'
+
+
+# Web-only project summaries. Keep the CV text for new or revised descriptions.
+SUMMARIES = {
+    'AI for Electronic Design Automation (EDA)': (
+        '', 'I study how machine learning can support design decisions under engineering constraints.'),
+    'Agentic AI for PCB Design': (
+        'Reformulated PCB design as a routing problem where an AI agent directly leverages EDA tool functions.',
+        'Formulated PCB routing as a sequence of decisions in which an AI agent calls functions in an EDA tool. '
+        'Related work includes <a href="#C6">CADET</a> and <a href="#C5">PCBWorld</a>.'),
+    'Generative AI for Molecular Synthesis in Cosmetics': (
+        'Developed an MCTS-based retrosynthesis model and a diffusion-based reaction condition predictor.',
+        'Developed a retrosynthesis model based on Monte Carlo tree search and a diffusion model to predict reaction conditions.'),
+    'Sequential Item Recommendation': (
+        "Developed a transformer model predicting a user's next item selection from selection history.",
+        'Built a transformer to predict a user’s next selection from past choices.'),
+}
+
+
+def experience(jobs, degrees):
+    groups = {}
+    for title, period, detail in jobs:
+        unit, company, country = detail.rsplit(', ', 2)
+        groups.setdefault(company, []).append((title, period, f'{unit} · {country}'))
+    # Bound the KAIST period by graduate study, not by the two industry projects.
+    periods = {title.split(',')[0]: period for title, period, detail in degrees if '(KAIST)' in detail}
+    start = periods['M.S.'].split(' - ')[0]
+    finish = periods['Ph.D.'].split(' - ')[-1]
+    groups.setdefault('KAIST', []).append(('Graduate Studies', f'{start} - {finish}', ''))
+    projects = {}
+    for line in sections['Project Experiences'].splitlines():
+        if not line.strip().startswith(r'\rproject{'):
+            continue
         title, orgname, period, desc = line.strip()[10:-1].split('}{')
         affiliation, _, partner = orgname.partition(', with ')
-        # Project headings show the institution only. Career retains the unit.
-        institution = affiliation.rpartition(', ')[2]
-        if institution != previous_org:
-            projects.append(f'<h3>{render(institution)}</h3>')
-            previous_org = institution
+        institution = render(affiliation.rpartition(', ')[2])
+        groups.setdefault(institution, [])
         credit = f' <span class="partner">(with {render(partner)})</span>' if partner else ''
-        details = [f'<h4>{render(title)}{credit}</h4>']
-        if desc:
-            details.append(f'<p>{render(desc)}</p>')
-        projects.append(f'<article><time>{render(period)}</time><div>{"".join(details)}</div></article>')
-awards = ''.join(row(a,b) for a,b in re.findall(r'\{ ([^}]+)\}\s*\\hfill \{\\em (.*?)\}', sections['Honors and Awards']))
-teaching = ''.join('<li>'+render(t)+'</li>' for t in re.findall(r'\\item +(.*)', sections['Teaching Experiences']))
-references = ''.join('<li>'+render(t)+'</li>' for t in re.findall(r'\\item +(.*)', sections['References']))
-interests = ''.join('<li>'+render(t)+'</li>' for t in sections['Research Interests'].splitlines() if t.strip())
+        original, summary = SUMMARIES.get(title, (None, None))
+        description = summary if desc == original else render(desc)
+        body = f'<h4>{render(title)}{credit}</h4>'
+        if description:
+            body += f'<p>{description}</p>'
+        projects.setdefault(institution, []).append(
+            f'<article><time>{render(period)}</time><div>{body}</div></article>')
+    out = []
+    for name, roles in groups.items():
+        if not roles:
+            out.append(f'<h3>{name}</h3>')
+        for title, period, detail in roles:
+            out.append(f'<h3 class="row"><span>{name}</span><time>{period}</time></h3>')
+            unit = f'<p>{detail}</p>' if detail else ''
+            out.append(f'<div class="job"><div class="row"><strong>{title}</strong></div>{unit}</div>')
+        out.extend(projects.get(name, []))
+    return '\n'.join(out)
+
+
+jobs = history('Work Experience')
+degrees = history('Education')
+role, _, org = jobs[0]
+company = org.rsplit(', ', 2)[-2]
+awards = ''.join(row(render(a), render(b)) for a, b in re.findall(
+    r'\{ ([^}]+)\}\s*\\hfill \{\\em (.*?)\}', sections['Honors and Awards']))
+day = date.fromisoformat(stamp)
 page = Path('template.html').read_text().format(
-    stamp=stamp, email=email, role=role, org=org.removesuffix(', Korea'), work=work,
-    interests=interests, publications=papers(), education=history('Education'),
-    projects='\n'.join(projects), awards=awards, teaching=teaching, references=references)
-assert all((projects, awards, teaching, references, interests, work))
+    stamp=stamp, display_date=f'{day:%B} {day.day}, {day.year}', email=email,
+    role=role, company=company, org=org.removesuffix(', Korea'),
+    experience=experience(jobs, degrees), publications=papers(),
+    education=education(degrees), awards=awards)
+
+ids = re.findall(r'\bid="([^"]+)"', page)
+missing = set(re.findall(r'href="#([^"]+)"', page)) - set(ids)
+if missing or len(ids) != len(set(ids)):
+    raise ValueError(f'Check duplicate IDs and missing link targets: {sorted(missing)}')
+
 if not args.html_only:
     with tempfile.TemporaryDirectory() as folder:
         tmp = Path(folder)
