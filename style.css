@@ -36,10 +36,8 @@ li { margin: 7px 0; }
   text-wrap: balance;
   color: #31577f;
   font-weight: 700;
-}
-:is(.history h3, #publications ~ h3) {
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
 }
 :is(.history h2, .projects h2, #publications) + h3 { margin-top: 22px; }
 .history h3 + .entries .row:first-child, .projects h3 + article { padding-top: 10px; }

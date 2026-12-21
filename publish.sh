@@ -11,7 +11,7 @@ git merge-base --is-ancestor FETCH_HEAD HEAD || {
 export TZ=Asia/Seoul
 python3 build.py
 message="${1:-Update CV and homepage $(date +%F)}"
-git add -- cv/main.tex cv/resume.cls index.html CV_Hyungseok.pdf template.html style.css portrait.jpg build.py publish.sh README.md AGENTS.md GUIDELINES.md .nojekyll .gitignore
+git add -- cv/main.tex cv/resume.cls index.html CV_Hyungseok.pdf template.html style.css check_headings.py portrait.jpg build.py publish.sh README.md AGENTS.md GUIDELINES.md .nojekyll .gitignore
 git diff --cached --check
 git diff --cached --quiet || git commit -m "$message"
 git push origin main

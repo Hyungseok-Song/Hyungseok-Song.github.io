@@ -1,0 +1,19 @@
+name: Check homepage headings
+on:
+  push:
+    branches: [main]
+    paths: [index.html, style.css, check_headings.py, .github/workflows/headings.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  headings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install playwright==1.51.0
+      - run: python3 -m playwright install chromium --only-shell
+      - run: python3 check_headings.py

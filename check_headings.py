@@ -1,0 +1,43 @@
+"""Check rendered experience and publication headings in Chromium."""
+from pathlib import Path
+import sys
+from playwright.sync_api import sync_playwright
+
+url = sys.argv[1] if len(sys.argv) > 1 else Path(__file__).with_name('index.html').resolve().as_uri()
+errors = []
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch()
+    page = browser.new_page()
+    page.goto(url)
+    for width in (390, 660, 661, 1366):
+        page.set_viewport_size({"width": width, "height": 900})
+        groups = page.evaluate("""() => {
+            function read(el) {
+                const s = getComputedStyle(el);
+                return [el.textContent.trim(), s.fontFamily.replace(/["' ]/g, ''),
+                    s.fontSize, s.fontWeight, s.letterSpacing, s.textTransform,
+                    parseFloat(s.lineHeight), s.color];
+            }
+            const jobs = [...document.querySelectorAll('.projects h3')];
+            const papers = [];
+            for (let el = document.querySelector('#publications').nextElementSibling;
+                 el && el.tagName !== 'H2'; el = el.nextElementSibling) {
+                if (el.tagName === 'H3') papers.push(el);
+            }
+            return [jobs.map(h => read(h.querySelector('span') || h)), papers.map(read)];
+        }""")
+        size = 19 if width <= 660 else 20
+        expected = ['system-ui,sans-serif', f'{size}px', '700', 'normal', 'none']
+        for rows, required in zip(groups, (['Samsung Electronics', 'LG AI Research', 'KAIST'],
+                                           ['Conference Papers', 'Journal Articles', 'Workshop Papers', 'Theses'])):
+            missing = set(required) - {row[0] for row in rows}
+            if missing:
+                errors.append(f'{width}px missing {sorted(missing)}')
+            for row in rows:
+                if (row[1:6] != expected or abs(row[6] - size * 1.4) > .05
+                        or row[7] != 'rgb(49, 87, 127)'):
+                    errors.append(f'{width}px {row}')
+        print(f'{width}px checked {sum(map(len, groups))} headings')
+    browser.close()
+if errors:
+    raise SystemExit('\n'.join(errors))

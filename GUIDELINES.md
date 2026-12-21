@@ -33,6 +33,15 @@
 - 프로젝트명과 직함·학위 17 / 16px, 일반 본문 16 / 15px
 - 세부 설명과 협업 기관 15 / 14px, 기간·수정일·논문 번호 14 / 14px
 
+### 경력 기관명과 논문 분류
+
+Professional Experience의 기관명과 Publications의 분류 제목에는 같은 규격을 적용한다. 날짜는 비교에서 제외한다.
+
+- 글꼴은 `system-ui, sans-serif`, 크기는 `--type-group`으로 PC 20px, 660px 이하 19px를 사용한다. 굵기는 700, 줄 높이는 1.4, 색은 `#31577f`로 맞춘다.
+- 자간은 `normal`, 대소문자 변환은 `none`으로 둔다. Samsung Electronics, KAIST, Conference Papers처럼 고유 표기와 원래 대소문자를 유지한다.
+- 점검할 때 `python3 check_headings.py`를 실행한다. 처음에는 `python3 -m pip install playwright`와 `python3 -m playwright install chromium`으로 준비한다. 공개본은 명령 뒤에 홈페이지 URL을 붙여 검사한다.
+- 390, 660, 661, 1366px에서 모든 대상의 계산된 스타일을 확인한다. 실패한 경우 화면 폭, 제목, 실제 값과 기준을 보고한다. 실행이 불가능하면 CSS 검토와 실측을 구분한다.
+
 ## 내용 수정과 검증
 
 1. `git status -sb`와 기존 변경 사항을 확인한다. 사용자가 작업 중인 변경을 보존한다.
