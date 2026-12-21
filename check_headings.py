@@ -1,12 +1,13 @@
 """Check rendered experience and publication headings in Chromium."""
 from pathlib import Path
+import os
 import sys
 from playwright.sync_api import sync_playwright
 
 url = sys.argv[1] if len(sys.argv) > 1 else Path(__file__).with_name('index.html').resolve().as_uri()
 errors = []
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch()
+    browser = playwright.chromium.launch(channel=os.getenv('HEADING_BROWSER'))
     page = browser.new_page()
     page.goto(url)
     for width in (390, 660, 661, 1366):

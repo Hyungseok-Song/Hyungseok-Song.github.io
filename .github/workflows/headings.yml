@@ -8,12 +8,13 @@ permissions:
   contents: read
 jobs:
   headings:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - run: python3 -m pip install playwright==1.51.0
-      - run: python3 -m playwright install chromium --only-shell
       - run: python3 check_headings.py
+        env:
+          HEADING_BROWSER: chrome
