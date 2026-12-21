@@ -140,11 +140,9 @@ def experience(jobs, degrees):
     for title, period, detail in jobs:
         unit, company, country = detail.rsplit(', ', 2)
         groups.setdefault(company, []).append((title, period, f'{unit} · {country}'))
-    # Bound the KAIST period by graduate study, not by the two industry projects.
-    periods = {title.split(',')[0]: period for title, period, detail in degrees if '(KAIST)' in detail}
-    start = periods['M.S.'].split(' - ')[0]
-    finish = periods['Ph.D.'].split(' - ')[-1]
-    groups.setdefault('KAIST', []).append(('Graduate Studies', f'{start} - {finish}', ''))
+    doctoral_period = next(period for title, period, detail in degrees
+                           if title.startswith('Ph.D.,') and '(KAIST)' in detail)
+    groups.setdefault('KAIST', []).append(('Ph.D. Student', doctoral_period, ''))
     projects = {}
     for line in sections['Project Experiences'].splitlines():
         if not line.strip().startswith(r'\rproject{'):
