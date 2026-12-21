@@ -130,9 +130,15 @@ PROJECT_LINKS = {
 
 
 def patent_list():
-    lines = [render(line.strip().removesuffix(r'\par'))
-             for line in sections['Published Patent Applications'].splitlines() if line.strip()]
-    return lines[0], '\n'.join(f'<li>{line}</li>' for line in lines[1:])
+    entries = sections['Published Patent Applications'].split(r'\item')[1:]
+    result = []
+    for entry in entries:
+        body = entry.split(r'\end{itemize}')[0].strip()
+        label, content = re.fullmatch(r'\[\{\[(PT[1-9]\d*)\]\}\]\s+(.+)', body, re.S).groups()
+        result.append(citation(label, render(content)))
+    if not result:
+        raise ValueError('No patent applications found')
+    return '\n'.join(result)
 
 
 def experience(jobs, degrees):
@@ -179,13 +185,12 @@ company = org.rsplit(', ', 2)[-2]
 awards = ''.join(row(render(a), render(b)) for a, b in re.findall(
     r'\{ ([^}]+)\}\s*\\hfill \{\\em (.*?)\}', sections['Honors and Awards']))
 day = date.fromisoformat(stamp)
-patent_role, patents = patent_list()
 page = Path('template.html').read_text().format(
     stamp=stamp, display_date=f'{day:%B} {day.day}, {day.year}', email=email,
     role=role, company=company, org=org.removesuffix(', Korea'),
     experience=experience(jobs, degrees), publications=papers(),
     education=education(degrees), awards=awards,
-    patent_role=patent_role, patents=patents)
+    patents=patent_list())
 
 ids = re.findall(r'\bid="([^"]+)"', page)
 missing = set(re.findall(r'href="#([^"]+)"', page)) - set(ids)

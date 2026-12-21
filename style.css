@@ -128,3 +128,6 @@ footer small {margin:0}
  .paper .title {font-size:1rem}
  .projects .job {padding-bottom:12px}
 }
+
+/* Reserve space for the longer patent labels on narrow screens. */
+.paper[id^="PT"] {padding-left:max(50px, 5ch)}

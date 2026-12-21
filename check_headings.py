@@ -38,6 +38,18 @@ with sync_playwright() as playwright:
                 if (row[1:6] != expected or abs(row[6] - size * 1.4) > .05
                         or row[7] != 'rgb(49, 87, 127)'):
                     errors.append(f'{width}px {row}')
+        patents = page.locator('.paper[id^="PT"]').evaluate_all("""rows => rows.map(row => {
+            const label = row.querySelector('span');
+            const title = row.querySelector('.title a');
+            return [row.id, label.textContent, label.getBoundingClientRect().right,
+                    title.getBoundingClientRect().left, row.scrollWidth - row.clientWidth];
+        })""")
+        if not patents:
+            errors.append(f'{width}px missing patent citations')
+        for key, label, right, left, overflow in patents:
+            if label != f'[{key}]' or right >= left or overflow > 1:
+                errors.append(f'{width}px check patent layout for {key}')
+        print(f'{width}px checked {len(patents)} patent citations')
         print(f'{width}px checked {sum(map(len, groups))} headings')
     browser.close()
 if errors:
