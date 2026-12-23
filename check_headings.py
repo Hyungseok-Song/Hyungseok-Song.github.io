@@ -12,6 +12,16 @@ with sync_playwright() as playwright:
     page.goto(url)
     for width in (390, 660, 661, 1366):
         page.set_viewport_size({"width": width, "height": 900})
+        periods = page.locator('main time').evaluate_all("""nodes => nodes.map(el => {
+            const s = getComputedStyle(el);
+            return [el.textContent, s.fontSize, s.fontWeight, s.color];
+        })""")
+        if not periods:
+            errors.append(f'{width}px missing periods')
+        for label, size, weight, color in periods:
+            if (size, weight, color) != ('14px', '400', 'rgb(84, 104, 127)'):
+                errors.append(f'{width}px {label}: {size}, {weight}, {color}')
+        print(f'{width}px checked {len(periods)} periods')
         groups = page.evaluate("""() => {
             function read(el) {
                 const s = getComputedStyle(el);

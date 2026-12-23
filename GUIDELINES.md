@@ -35,12 +35,16 @@
 
 ### 경력 기관명과 논문 분류
 
-Professional Experience의 기관명과 Publications의 분류 제목에는 같은 규격을 적용한다. 날짜는 비교에서 제외한다.
+Professional Experience의 기관명과 Publications의 분류 제목에는 같은 규격을 적용한다. 날짜는 제목과 분리해 아래 기준으로 검사한다.
 
 - 글꼴은 `system-ui, sans-serif`, 크기는 `--type-group`으로 PC 20px, 660px 이하 19px를 사용한다. 굵기는 700, 줄 높이는 1.4, 색은 `#31577f`로 맞춘다.
 - 자간은 `normal`, 대소문자 변환은 `none`으로 둔다. Samsung Electronics, KAIST, Conference Papers처럼 고유 표기와 원래 대소문자를 유지한다.
 - 점검할 때 `python3 check_headings.py`를 실행한다. 처음에는 `python3 -m pip install playwright`와 `python3 -m playwright install chromium`으로 준비한다. 공개본은 명령 뒤에 홈페이지 URL을 붙여 검사한다.
 - 390, 660, 661, 1366px에서 모든 대상의 계산된 스타일을 확인한다. 실패한 경우 화면 폭, 제목, 실제 값과 기준을 보고한다. 실행이 불가능하면 CSS 검토와 실측을 구분한다.
+
+### 기간 표기
+
+기관 전체 기간과 프로젝트, 학력, 수상, 강의 기간은 PC와 모바일 모두 `--type-meta`(0.875rem, 기본 14px), 굵기 400, 색상 `#54687f`로 통일한다. 기관명 옆 기간에도 별도 강조를 적용하지 않는다. `check_headings.py`로 네 화면 폭에서 본문 기간의 크기, 굵기, 색상을 확인한다.
 
 ## 내용 수정과 검증
 
