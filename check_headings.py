@@ -9,6 +9,8 @@ errors = []
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(channel=os.getenv('HEADING_BROWSER'))
     page = browser.new_page()
+    # Keep automated layout checks out of visitor statistics.
+    page.route('https://static.cloudflareinsights.com/**', lambda route: route.abort())
     page.goto(url)
     for width in (390, 660, 661, 1366):
         page.set_viewport_size({"width": width, "height": 900})
