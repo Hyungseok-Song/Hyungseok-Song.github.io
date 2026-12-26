@@ -184,7 +184,11 @@ role, _, org = jobs[0]
 company = org.rsplit(', ', 2)[-2]
 award_pattern = (r'\{ ([^}]+)\}\s*\\hfill \{\\em (.*?)\}'
                  r'(?:\\\\\s*\{\\small ([^}]+)\})?')
-awards = ''.join(row(render(title), render(period), render(detail.replace(r'$\cdot$', '·')))
+def award_detail(detail):
+    return '<br>'.join(render(line.strip().removeprefix(r'\null\quad '))
+                       for line in detail.split(r'\\'))
+
+awards = ''.join(row(render(title), render(period), award_detail(detail))
                  for title, period, detail in re.findall(award_pattern, sections['Honors and Awards']))
 day = date.fromisoformat(stamp)
 page = Path('template.html').read_text().format(
