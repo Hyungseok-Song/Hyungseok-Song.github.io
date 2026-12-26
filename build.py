@@ -182,8 +182,10 @@ jobs = history('Work Experience')
 degrees = history('Education')
 role, _, org = jobs[0]
 company = org.rsplit(', ', 2)[-2]
-awards = ''.join(row(render(a), render(b)) for a, b in re.findall(
-    r'\{ ([^}]+)\}\s*\\hfill \{\\em (.*?)\}', sections['Honors and Awards']))
+award_pattern = (r'\{ ([^}]+)\}\s*\\hfill \{\\em (.*?)\}'
+                 r'(?:\\\\\s*\{\\small ([^}]+)\})?')
+awards = ''.join(row(render(title), render(period), render(detail.replace(r'$\cdot$', '·')))
+                 for title, period, detail in re.findall(award_pattern, sections['Honors and Awards']))
 day = date.fromisoformat(stamp)
 page = Path('template.html').read_text().format(
     stamp=stamp, display_date=f'{day:%B} {day.day}, {day.year}', email=email,
