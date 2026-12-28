@@ -24,6 +24,15 @@ with sync_playwright() as playwright:
             if (size, weight, color) != ('14px', '400', 'rgb(84, 104, 127)'):
                 errors.append(f'{width}px {label}: {size}, {weight}, {color}')
         print(f'{width}px checked {len(periods)} periods')
+        projects = page.locator('.projects article').evaluate_all("""rows => rows.map(row => {
+            const title = row.querySelector('h4');
+            const box = title.getBoundingClientRect();
+            const date = row.querySelector('time').getBoundingClientRect();
+            return [title.textContent, date.left - box.right, date.top - box.bottom];
+        })""")
+        for title, horizontal_gap, vertical_gap in projects:
+            if (vertical_gap if width <= 660 else horizontal_gap) < 0:
+                errors.append(f'{width}px project title overlaps date: {title}')
         groups = page.evaluate("""() => {
             function read(el) {
                 const s = getComputedStyle(el);

@@ -122,7 +122,7 @@ def education(degrees):
 
 # Keep project text in the CV and link the corresponding work on the web.
 PROJECT_LINKS = {
-    'Agentic AI for PCB Design': [('AAAI 2027', 'C5'), ('ICLR 2027', 'C6')],
+    'CADAgent: Agentic AI for PCB Design': [('AAAI 2027', 'C5'), ('ICLR 2027', 'C6')],
     'Neural Combinatorial Optimization': [
         ('TMLR 2026', 'J3'), ('DiffCoALG @ NeurIPS 2025, Oral', 'W2')],
     'Learning-based Service Improvement in Online Systems': [('IJCAI 2019', 'C3')],
