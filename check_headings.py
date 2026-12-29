@@ -1,6 +1,7 @@
 """Check rendered experience and publication headings in Chromium."""
 from pathlib import Path
 import os
+import re
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -21,8 +22,16 @@ with sync_playwright() as playwright:
         if not periods:
             errors.append(f'{width}px missing periods')
         for label, size, weight, color in periods:
+            if not re.fullmatch(r'\d{4}(?:\.\d{2})?(?: - (?:\d{4}(?:\.\d{2})?|Present))?', label):
+                errors.append(f'{width}px inconsistent period format: {label!r}')
             if (size, weight, color) != ('14px', '400', 'rgb(84, 104, 127)'):
                 errors.append(f'{width}px {label}: {size}, {weight}, {color}')
+        edges = page.locator('.awards time').evaluate_all("""nodes => nodes.map(el => {
+            const box = el.getBoundingClientRect();
+            return window.innerWidth <= 660 ? box.left : box.right;
+        })""")
+        if not edges or max(edges) - min(edges) > 1:
+            errors.append(f'{width}px award date alignment: {edges}')
         print(f'{width}px checked {len(periods)} periods')
         projects = page.locator('.projects article').evaluate_all("""rows => rows.map(row => {
             const title = row.querySelector('h4');
