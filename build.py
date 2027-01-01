@@ -1,13 +1,18 @@
 """Render the public homepage and CV from the versioned LaTeX sources in cv/."""
 import argparse
+import json
 import os
 import re
 import shutil
 import subprocess
 import tempfile
 from datetime import date, datetime, timedelta, timezone
-from html import escape
+from html import escape, unescape
 from pathlib import Path
+
+SITE_URL = 'https://hyungseok-song.github.io/'
+SCHOLAR_URL = 'https://scholar.google.com/citations?user=j1G4Zw8AAAAJ'
+GITHUB_URL = 'https://github.com/Hyungseok-Song'
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--html-only', action='store_true', help='Preserve the CV, PDF and update date')
@@ -178,6 +183,30 @@ def experience(jobs, degrees):
     return '\n'.join(out)
 
 
+def profile_json(role, company):
+    # history() returns HTML. JSON-LD needs plain text, including literal ampersands.
+    def plain(value):
+        return unescape(re.sub(r'<[^>]+>', '', value))
+
+    profile = {
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        'url': SITE_URL,
+        'mainEntity': {
+            '@type': 'Person',
+            '@id': SITE_URL + '#person',
+            'name': 'Hyungseok Song',
+            'url': SITE_URL,
+            'image': SITE_URL + 'portrait.jpg',
+            'jobTitle': plain(role),
+            'worksFor': {'@type': 'Organization', 'name': plain(company)},
+            'sameAs': [SCHOLAR_URL, GITHUB_URL],
+        },
+    }
+    # A literal </script> would end the HTML element even inside a JSON string.
+    return json.dumps(profile, indent=2, ensure_ascii=False).replace('<', r'\u003c')
+
+
 jobs = history('Work Experience')
 degrees = history('Education')
 role, _, org = jobs[0]
@@ -192,6 +221,8 @@ awards = ''.join(row(render(title), render(period), award_detail(detail))
                  for title, period, detail in re.findall(award_pattern, sections['Honors and Awards']))
 day = date.fromisoformat(stamp)
 page = Path('template.html').read_text().format(
+    site_url=SITE_URL, scholar_url=escape(SCHOLAR_URL), github_url=escape(GITHUB_URL),
+    profile_json=profile_json(role, company),
     stamp=stamp, display_date=f'{day:%B} {day.day}, {day.year}', email=email,
     role=role, company=company, org=org.removesuffix(', Korea'),
     experience=experience(jobs, degrees), publications=papers(),
